@@ -16,7 +16,7 @@ smaller than that cannot be measured with floats.
 > version and link against the official pages, and propose the changes through a pull request.
 
 In the tables, "→" means that the dataset is still updated. Read
-[observations](../scientific-knowledge/ocean/evaluation/observations.md) for quality flags, adjusted variables and
+[observations](../science/ocean/evaluation/observations.md) for quality flags, adjusted variables and
 observation errors in general.
 
 ## 1. In situ profiles and climatologies
@@ -59,7 +59,7 @@ that global products miss, including the Danube delta and the Black Sea [11, 12]
 | **PO.DAAC** (NASA JPL) | NASA physical oceanography archive in the cloud (`POCLOUD`): GHRSST products such as MUR, and the ECCO datasets [15, 18] | per product | per product | [Earthdata search](https://search.earthdata.nasa.gov) |
 
 **What each is good for.** **OISST** is the standard daily SST for anomalies, [marine
-heatwaves](../scientific-knowledge/phenomena/marine-heatwaves.md) and indices since 1981 [13]; **SST CCI** is the long,
+heatwaves](../science/phenomena/marine-heatwaves.md) and indices since 1981 [13]; **SST CCI** is the long,
 stable record for trends, but its L4 gap filling smooths features to scales typically coarser than 15 km [16]; **MUR**
 gives the finest grid for fronts and coastal SST [15]. For chlorophyll, **OC-CCI** is the merged climate record and
 **OB.DAAC** gives single sensors, including the hyperspectral PACE.
@@ -123,7 +123,7 @@ on 1 December 2026 [15].
 - **WOA mixes temperature scales**: NCEI's WOA FAQ states that WOA18 in situ temperatures stay on their original
   scale (IPTS-48, IPTS-68, ITS-90), differences of about 0.01 °C, and that salinity is on PSS-78 [4]; the WOA23
   documents do not restate it [4, 5]. WOA gives in situ temperature, not potential or Conservative Temperature [5]
-  (see [seawater](../scientific-knowledge/ocean/physics/seawater.md)).
+  (see [seawater](../science/ocean/physics/seawater.md)).
 - **WOA oxygen and nutrients** exist only on the 1° grid and the 1965–2022 "all" period (O₂ also 1971–2000) [4]; do
   not compare them with a single year.
 - **Argo files**: core and BGC parameters sit in separate files with different vertical sampling; use the S-profile

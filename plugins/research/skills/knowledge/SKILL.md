@@ -44,56 +44,56 @@ the files a task needs before working, and cite their sources rather than your m
 
 ## 1. INDEX
 
-Paths are from the skill folder (`<skill folder>/scientific-knowledge/...`). **Read** only the files the task needs.
+Paths are from the skill folder (`<skill folder>/science/...`). **Read** only the files the task needs.
 
 ### Shared
 
 | File                                        | Read when                                                              |
 | ------------------------------------------- | ---------------------------------------------------------------------- |
-| `scientific-knowledge/evaluation/metrics.md` | choosing, computing or interpreting a score (RMSE, ACC, skill, ...)    |
+| `science/evaluation/metrics.md` | choosing, computing or interpreting a score (RMSE, ACC, skill, ...)    |
 
 ### Phenomena (ocean and atmosphere coupled)
 
 | File                                                       | Read when                                                 |
 | ---------------------------------------------------------- | --------------------------------------------------------- |
-| `scientific-knowledge/phenomena/el-nino.md`                 | ENSO, Niño indices, tropical Pacific variability          |
-| `scientific-knowledge/phenomena/indian-ocean-dipole.md`     | the Indian Ocean dipole and its index                     |
-| `scientific-knowledge/phenomena/north-atlantic-oscillation.md` | the NAO, European and Black Sea winters                |
-| `scientific-knowledge/phenomena/amoc.md`                    | the Atlantic overturning circulation                      |
-| `scientific-knowledge/phenomena/marine-heatwaves.md`        | extreme warm events, their definition and detection       |
-| `scientific-knowledge/phenomena/tropical-instability-waves.md` | TIWs at the cold-tongue front, eddy-resolving tropical models |
+| `science/phenomena/el-nino.md`                 | ENSO, Niño indices, tropical Pacific variability          |
+| `science/phenomena/indian-ocean-dipole.md`     | the Indian Ocean dipole and its index                     |
+| `science/phenomena/north-atlantic-oscillation.md` | the NAO, European and Black Sea winters                |
+| `science/phenomena/amoc.md`                    | the Atlantic overturning circulation                      |
+| `science/phenomena/marine-heatwaves.md`        | extreme warm events, their definition and detection       |
+| `science/phenomena/tropical-instability-waves.md` | TIWs at the cold-tongue front, eddy-resolving tropical models |
 
 ### Ocean
 
 | File                                                       | Read when                                                 |
 | ---------------------------------------------------------- | --------------------------------------------------------- |
-| `scientific-knowledge/ocean/physics/seawater.md`            | temperature, salinity, density, units, TEOS-10            |
-| `scientific-knowledge/ocean/physics/stratification.md`      | mixed layer and its criteria, pycnocline, N², barrier layers, trends |
-| `scientific-knowledge/ocean/physics/isopycnals.md`          | density coordinates, T–S diagrams, water masses, heave and spice |
-| `scientific-knowledge/ocean/physics/circulation.md`         | geostrophy, Ekman, gyres, SSH, eddies, Rossby radius |
-| `scientific-knowledge/ocean/physics/mixing.md`              | convection, ventilation, upwelling, vertical mixing and its schemes |
-| `scientific-knowledge/ocean/physics/shelves-and-rivers.md`  | shelves, river plumes, coastal processes, tides           |
-| `scientific-knowledge/ocean/physics/variability.md`         | seasonal cycle, anomalies, climatologies, trends, EOFs, red noise |
-| `scientific-knowledge/ocean/biogeochemistry/primary-production.md` | production, export, remineralisation               |
-| `scientific-knowledge/ocean/biogeochemistry/phytoplankton.md` | blooms, light, chlorophyll, satellite colour             |
-| `scientific-knowledge/ocean/biogeochemistry/nutrients.md`   | nitrate, phosphate, silicate, limitation, Redfield        |
-| `scientific-knowledge/ocean/biogeochemistry/oxygen.md`      | solubility, saturation, gas exchange, AOU, oxycline, units |
-| `scientific-knowledge/ocean/biogeochemistry/hypoxia.md`     | low oxygen, thresholds, dead zones, deoxygenation         |
-| `scientific-knowledge/ocean/biogeochemistry/anoxia-and-redox.md` | suboxic and sulfidic waters, nitrogen loss           |
-| `scientific-knowledge/ocean/evaluation/diagnostics.md`      | which figure shows what: anomalies, Hovmöller, T–S, Taylor |
-| `scientific-knowledge/ocean/evaluation/observations.md`     | Argo, QC flags, adjusted variables, sensor drift, satellites, errors |
-| `scientific-knowledge/ocean/regions/global-ocean.md`        | basins, water masses, orders of magnitude                 |
-| `scientific-knowledge/ocean/regions/black-sea.md`           | anything about the Black Sea                              |
+| `science/ocean/physics/seawater.md`            | temperature, salinity, density, units, TEOS-10            |
+| `science/ocean/physics/stratification.md`      | mixed layer and its criteria, pycnocline, N², barrier layers, trends |
+| `science/ocean/physics/isopycnals.md`          | density coordinates, T–S diagrams, water masses, heave and spice |
+| `science/ocean/physics/circulation.md`         | geostrophy, Ekman, gyres, SSH, eddies, Rossby radius |
+| `science/ocean/physics/mixing.md`              | convection, ventilation, upwelling, vertical mixing and its schemes |
+| `science/ocean/physics/shelves-and-rivers.md`  | shelves, river plumes, coastal processes, tides           |
+| `science/ocean/physics/variability.md`         | seasonal cycle, anomalies, climatologies, trends, EOFs, red noise |
+| `science/ocean/biogeochemistry/primary-production.md` | production, export, remineralisation               |
+| `science/ocean/biogeochemistry/phytoplankton.md` | blooms, light, chlorophyll, satellite colour             |
+| `science/ocean/biogeochemistry/nutrients.md`   | nitrate, phosphate, silicate, limitation, Redfield        |
+| `science/ocean/biogeochemistry/oxygen.md`      | solubility, saturation, gas exchange, AOU, oxycline, units |
+| `science/ocean/biogeochemistry/hypoxia.md`     | low oxygen, thresholds, dead zones, deoxygenation         |
+| `science/ocean/biogeochemistry/anoxia-and-redox.md` | suboxic and sulfidic waters, nitrogen loss           |
+| `science/ocean/evaluation/diagnostics.md`      | which figure shows what: anomalies, Hovmöller, T–S, Taylor |
+| `science/ocean/evaluation/observations.md`     | Argo, QC flags, adjusted variables, sensor drift, satellites, errors |
+| `science/ocean/regions/global-ocean.md`        | basins, water masses, orders of magnitude                 |
+| `science/ocean/regions/black-sea.md`           | anything about the Black Sea                              |
 
 ### Atmosphere
 
 | File                                                       | Read when                                                 |
 | ---------------------------------------------------------- | --------------------------------------------------------- |
-| `scientific-knowledge/atmosphere/physics/boundary-layer.md` | the marine boundary layer: stability, 10 m wind, cold-air outbreaks |
-| `scientific-knowledge/atmosphere/physics/air-sea-interaction.md` | heat, freshwater and momentum fluxes, SST biases     |
-| `scientific-knowledge/atmosphere/physics/weather-systems.md` | cyclones, fronts, storms, their ocean imprint, forecast skill |
-| `scientific-knowledge/atmosphere/physics/radiation.md`      | shortwave, longwave, clouds, PAR                          |
-| `scientific-knowledge/atmosphere/regions/black-sea.md`      | winds, storms and climate of the Black Sea region         |
+| `science/atmosphere/physics/boundary-layer.md` | the marine boundary layer: stability, 10 m wind, cold-air outbreaks |
+| `science/atmosphere/physics/air-sea-interaction.md` | heat, freshwater and momentum fluxes, SST biases     |
+| `science/atmosphere/physics/weather-systems.md` | cyclones, fronts, storms, their ocean imprint, forecast skill |
+| `science/atmosphere/physics/radiation.md`      | shortwave, longwave, clouds, PAR                          |
+| `science/atmosphere/regions/black-sea.md`      | winds, storms and climate of the Black Sea region         |
 
 ### Datasets
 
@@ -121,7 +121,7 @@ Paths are from the skill folder (`<skill folder>/scientific-knowledge/...`). **R
 ```text
 knowledge/
 ├── SKILL.md
-├── scientific-knowledge/
+├── science/
 │   ├── evaluation/          metrics shared by every medium
 │   ├── phenomena/           coupled phenomena (El Niño, NAO, marine heatwaves, ...)
 │   └── <medium>/            ocean, atmosphere, later sea ice ...

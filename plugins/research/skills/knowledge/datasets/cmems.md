@@ -131,7 +131,7 @@ drifting buoys, `XB` XBT/XCTD, `FB` ferryboxes, `TG` tide gauges, `RF` river flo
 `TX` thermistor chains, `XX` not yet identified.
 
 **Argo oxygen and quality flags** (general rules in
-[observations](../scientific-knowledge/ocean/evaluation/observations.md)). Oxygen is `DOX2` in µmol/kg (`DOX1` is mL/L,
+[observations](../science/ocean/evaluation/observations.md)). Oxygen is `DOX2` in µmol/kg (`DOX1` is mL/L,
 `DOXY` mmol/m³) [5]. The Black Sea `history` part holds all three variables [1], so check the unit before merging
 sources. Use `DOX2_ADJUSTED` (or `DOXY_ADJUSTED`) whenever it exists: compared with Winkler data, unadjusted Argo oxygen
 has a median bias of 10–12 µmol/kg, adjusted oxygen 1–2 µmol/kg [8]. `<PARAM>_DM` tells the data mode (`R` real time,
@@ -175,7 +175,7 @@ end with monthly **interim** data that extend the reanalysis to the previous mon
 **Pitfalls.**
 
 - **Oxygen units differ**: models give `o2` in mmol/m³, Argo `DOX2` in µmol/kg [1, 5]. Convert with the in situ density
-  computed from T and S (see [seawater](../scientific-knowledge/ocean/physics/seawater.md)), never by assuming 1000
+  computed from T and S (see [seawater](../science/ocean/physics/seawater.md)), never by assuming 1000
   kg/m³.
 - **SST in kelvin**: `analysed_sst` and `adjusted_sea_surface_temperature` are in K; model `thetao` in °C [1].
   OSTIA and the Black Sea NRT L4 give the **foundation** temperature (`sea_surface_foundation_temperature`) [1].
