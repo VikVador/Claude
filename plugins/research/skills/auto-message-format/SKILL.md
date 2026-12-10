@@ -91,6 +91,8 @@ One section between two horizontal rules, then the question, if any.
 | 💬    | an answer or an opinion, no work done             |
 
 - No question → no last rule and no ❓ line.
+- **While the jobs of a plan run on a cluster**, short or long, a line under the state gives the budget agreed for
+  it (the cluster skill, e.g. § 4 of `cluster-lucia`): `**Ressources :** gpu, 8 nœuds max (32 GPU)`.
 - Example:
 
   ```markdown
@@ -142,6 +144,7 @@ One section between two horizontal rules, then the question, if any.
 | Title      | a few words in bold, followed by " :" and the summary on the same line; no separate heading       |
 | Summary    | 2 to 3 lines, self-sufficient; never repeated by the points                                       |
 | État       | on its own line, under the summary, inside the first section: `**État :**` then one emoji         |
+| Ressources | under the state, only while the jobs of a plan run: `**Ressources :** <partition>, <n> nœuds max` |
 | Points     | numbered, a blank line between them, each opening with a **bold keyword** then " :"; any number   |
 | Code       | a fenced block inside its point, after the text, when it is the content (a command, a snippet)    |
 | A., B., C. | "Pas vérifié" first, then "Note": only those, and only when there is one                          |
@@ -187,7 +190,7 @@ One section between two horizontal rules, then the question, if any.
 
 - Leave a blank line before and after every `---`: right under a line of text, Markdown turns that line into a
   heading.
-- In English, the labels become `**Status:**`, `**Not checked**` and `**Note**`.
+- In English, the labels become `**Status:**`, `**Resources:**`, `**Not checked**` and `**Note**`.
 
 ---
 
@@ -235,6 +238,7 @@ then the work.
 
 - [ ] Is the answer short or long by the question of § 1?
 - [ ] Does the first section give the message alone: bold title, " :", 2 to 3 lines, then `**État :**`?
+- [ ] While the jobs of a plan run: is the `**Ressources :**` line under the state?
 - [ ] Are the points numbered with a blank line between them, each with a bold keyword?
 - [ ] Are the unchecked things and notes lettered A., B., and left out when there are none?
 - [ ] Does every question start with ❓ and name the number or letter it is about?
