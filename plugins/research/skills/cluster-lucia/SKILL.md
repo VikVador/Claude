@@ -61,14 +61,16 @@ Related: the `cluster-torch` skill (same section numbers), the `cluster-remote` 
    runs out of GPU credits, ask me before switching to `sail` (§ 3).
 2. **GPU partition**: 4 A100 40 GB per node, at most 8 CPUs and 60 GB per GPU, 48 GPUs per user, **48 h** max (§ 4).
 3. **No wall-time extension**: checkpoint and restart (§ 4).
-4. **Every job costs credits** (BUh): a GPU node costs 512 BUh/h; a project out of credits cannot submit (§ 5).
-5. **Scratch is wiped at the May and November maintenances**, without backup; next **2026-11-30**. If the next
+4. **`debug-gpu` is for tests only**: debugging, checking that code runs, and diagnostics or figures done in under
+   about 30 min. **Never a training there**, even when its queue is empty, unless I ask for it explicitly (§ 4).
+5. **Every job costs credits** (BUh): a GPU node costs 512 BUh/h; a project out of credits cannot submit (§ 5).
+6. **Scratch is wiped at the May and November maintenances**, without backup; next **2026-11-30**. If the next
    maintenance is less than 15 days away, warn me before writing to scratch (§ 6).
-6. **Files in projects and scratch must belong to the project group**, otherwise "Disk quota exceeded" (§ 6).
-7. **No computation on login nodes**; login through an SSH gateway (`gwceci.uliege.be`, ULiège VPN off campus).
-8. **Installs**: updating `albus` and `shaggy` as the `auto-update` skill says is pre-approved; any other install,
+7. **Files in projects and scratch must belong to the project group**, otherwise "Disk quota exceeded" (§ 6).
+8. **No computation on login nodes**; login through an SSH gateway (`gwceci.uliege.be`, ULiège VPN off campus).
+9. **Installs**: updating `albus` and `shaggy` as the `auto-update` skill says is pre-approved; any other install,
    ask me first. Containers: Apptainer only (`--nv` for GPUs); software through Lmod / EasyBuild modules (§ 8).
-9. **Neptune jobs go through dawgz**; go through the checklist of § 9 before submitting.
+10. **Neptune jobs go through dawgz**; go through the checklist of § 9 before submitting.
 
 ---
 
@@ -114,7 +116,7 @@ From the Neptune repository, from me (2026-10-27) and from the cluster (2026-10-
 | What            | Value                                                                                            |
 | --------------- | ------------------------------------------------------------------------------------------------ |
 | Slurm accounts  | `bsmfc` (MAST group, Marilaure Grégoire): use it first; `sail` (SAIL lab, Gilles Louppe): backup |
-| Partitions used | `gpu` (trainings), `ia` (fine-tuning), `debug-gpu`, `visu`, `large` (statistics)                 |
+| Partitions used | `gpu` (trainings), `ia` (fine-tuning), `debug-gpu` (tests), `visu`, `large` (statistics)         |
 | Project space   | `/gpfs/projects/acad/bsmfc/` (NEMO simulation in `nemo4.2.0/`, datasets)                         |
 | Scratch         | `/gpfs/scratch/acad/bsmfc/vmangele/` (group `bsmfc`)                                             |
 | `sail` spaces   | `/gpfs/projects/acad/sail`, `/gpfs/scratch/acad/sail`                                            |
@@ -144,7 +146,7 @@ GPU and big-memory partitions; the CPU ones are in `references/cpu-partitions.md
 | ----------------- | ------------------- | ----------- | ------------------------------------------ | -------------- |
 | `gpu`             | 48 × 4 A100 40 GB   | **48 h**    | **48 GPUs**, 12 nodes per user             | trainings      |
 | `ia`              | 2 × 8 A100 80 GB    | **48 h**    | –                                          | big models     |
-| `debug-gpu`       | 2 × 4 A100 40 GB    | **2 h**     | 2 nodes/job, 1 running, 10 queued per user | tests          |
+| `debug-gpu`       | 2 × 4 A100 40 GB    | **2 h**     | 2 nodes/job, 1 running, 10 queued per user | tests only     |
 | `visu`            | 4 × 4 T4            | 4 h         | exactly 1 GPU, ≤ 8 CPUs, ≤ 123 GB, 1 job   | light GPU work |
 | `large`, `xlarge` | 7 × 2 TB / 1 × 4 TB | 168 / 336 h | ≥ 490 / 1000 GB per job, 4 / 1 nodes/user  | big memory     |
 
@@ -155,6 +157,25 @@ GPU and big-memory partitions; the CPU ones are in `references/cpu-partitions.md
 - `xlarge`: the partition says 7 days, but its QoS overrides it with 14 days (`PartitionTimeLimit`).
 - Interactive: `srun -p debug-gpu -A bsmfc --gpus=1 -t 60 --pty bash`.
 - Arrays: `#SBATCH --array=0-19`, output `%A-%a_%x.out`, `$SLURM_ARRAY_TASK_ID`.
+
+### `debug-gpu`: tests only
+
+Its 8 GPUs are shared by every user of Lucia to check code quickly: other users watch what runs there, and a long
+job blocks their tests.
+
+| Use                                                                  | On `debug-gpu`                 |
+| -------------------------------------------------------------------- | ------------------------------ |
+| Debugging, checking that a script, a job or a pipeline runs          | yes, your call, no need to ask |
+| A short test: a few steps of a training, the memory of a batch size  | yes, your call                 |
+| Diagnostics or figures that finish in under about **30 min**         | yes, preferred: results fast   |
+| A training, or anything meant to give a result to keep, longer       | **no**, `gpu` (or `ia`)        |
+| A training because the queue of `debug-gpu` is empty                 | **no**, unless I ask for it    |
+
+- **The test is the purpose, not the length**: a training cut to 2 h is still a training; it goes to `gpu`.
+- **Arrays are allowed** for tests and short diagnostics (e.g. one figure per variable). Each task counts as a job:
+  at most 10 tasks queued, run one at a time (1 running per user, `sacctmgr`, 2026-12-10).
+- **If someone asks what runs there**, the purpose of the job (test, debug, diagnostic) must be clear from its name:
+  name it accordingly (`--job-name=test-<what>`, `diag-<what>`).
 
 ---
 
@@ -241,6 +262,7 @@ Ours on 2026-10-28 (`mmlsquota`, soft quota / hard limit):
 Before a job:
 
 - [ ] `--account=bsmfc` (or `sail` after my yes) and the right `--partition` (§ 3, § 4)?
+- [ ] On `debug-gpu`: is it a test, a debug or a diagnostic under about 30 min, never a training (§ 4)?
 - [ ] `get_slurm_quota`: enough credits left (§ 5)?
 - [ ] At most 8 CPUs and 60 GB per GPU on `gpu` (§ 4)?
 - [ ] Can it run longer than 48 h: does it checkpoint and restart?
