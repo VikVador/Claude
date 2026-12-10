@@ -41,7 +41,9 @@ now applies to every answer. On a machine where it was installed, **after asking
 
 ## After a change of a script
 
-- The copies in `~/bin` and `~/.claude/` are not updated by a plugin update: copy the changed scripts again (step 2).
+- The copy in `~/bin` is not updated by a plugin update alone: `claude-remote update` updates the plugin, copies
+  its `claude-remote` over `~/bin/claude-remote` and restarts the sessions of the node (§ 1 of the skill). A copy
+  older than `update` (2026-12-10): copy it once by hand (step 2).
 - A change made on a machine goes back into a clone of VikVador/Claude, at `plugins/research/skills/cluster-remote/scripts/`,
   on a branch, through a pull request, so that every machine and the skill stay identical. Never edit
   `~/.claude/plugins/`: that copy is overwritten at the next update.
