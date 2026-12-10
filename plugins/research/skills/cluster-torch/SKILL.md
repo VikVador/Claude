@@ -57,6 +57,8 @@ Related: the `cluster-lucia` skill for the other cluster (same section numbers).
 6. **Scratch is purged after 60 days without access**; home has only 30 K files (§ 6).
 7. **No transfer on login nodes** (DTN or Globus), no heavy work either (2 GB of memory per user) (§ 7).
 8. **Jobs mount the environment overlay read-only** (`:ro`); install packages on a compute node (§ 8).
+9. **A plan with jobs and no resources set**: before launching it, ask me the account, the GPU and the most GPUs it
+   may take (e.g. 8 of my 16), then show them in the `Ressources` line of every update (§ 5).
 
 ---
 
@@ -186,6 +188,11 @@ Which account and constraint (verified with held jobs):
   for jobs needing the RTX or a guaranteed slot. **Ask me first** before a long job on it.
 - **More than 8 GPUs at once**: ask me first (the § 9 template takes 16).
 - **CPU-only jobs** land on the CPU partitions whatever the account ⇒ use `general` for them.
+- **Resources of a plan**: a plan I approve that launches jobs without setting its resources: before its first
+  job, ask me the account, the GPU and **the most GPUs it may take at once**, e.g. "au plus 8 des 16 GPU, H200 de
+  `courant` ? (oui / autre)", so the rest stays free for my other projects. Never exceed it without asking. While
+  its jobs run, every update carries `**Ressources :** courant H200, 8 GPU max` under `**État :**`
+  (`auto-message-format` skill).
 - **`courant` ends on 2026-12-10** (the PI renews it): within 30 days of that date, remind me at the start of a
   session.
 

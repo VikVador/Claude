@@ -92,7 +92,7 @@ One section between two horizontal rules, then the question, if any.
 
 - No question → no last rule and no ❓ line.
 - **While the jobs of a plan run on a cluster**, short or long, a line under the state gives the budget agreed for
-  it (the cluster skill, e.g. § 4 of `cluster-lucia`): `**Ressources :** gpu, 8 nœuds max (32 GPU)`.
+  it (the cluster skill): `**Ressources :** gpu, 8 nœuds max (32 GPU)` on Lucia, `courant H200, 8 GPU max` on Torch.
 - Example:
 
   ```markdown
