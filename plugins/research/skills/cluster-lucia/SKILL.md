@@ -62,7 +62,8 @@ Related: the `cluster-torch` skill (same section numbers), the `cluster-remote` 
 2. **GPU partition**: 4 A100 40 GB per node, at most 8 CPUs and 60 GB per GPU, 48 GPUs per user, **48 h** max (§ 4).
 3. **No wall-time extension**: checkpoint and restart (§ 4).
 4. **`debug-gpu` is for tests only**: debugging, checking that code runs, and diagnostics or figures done in under
-   about 30 min. **Never a training there**, even when its queue is empty, unless I ask for it explicitly (§ 4).
+   about 30 min. **Never a training there**, even when its queue is empty, unless I ask for it explicitly. Name
+   its jobs `test-<what>` or `diag-<what>` (§ 4).
 5. **Every job costs credits** (BUh): a GPU node costs 512 BUh/h; a project out of credits cannot submit (§ 5).
 6. **Scratch is wiped at the May and November maintenances**, without backup; next **2026-11-30**. If the next
    maintenance is less than 15 days away, warn me before writing to scratch (§ 6).
@@ -174,8 +175,8 @@ job blocks their tests.
 - **The test is the purpose, not the length**: a training cut to 2 h is still a training; it goes to `gpu`.
 - **Arrays are allowed** for tests and short diagnostics (e.g. one figure per variable). Each task counts as a job:
   at most 10 tasks queued, run one at a time (1 running per user, `sacctmgr`, 2026-12-10).
-- **If someone asks what runs there**, the purpose of the job (test, debug, diagnostic) must be clear from its name:
-  name it accordingly (`--job-name=test-<what>`, `diag-<what>`).
+- **Always name the job by its purpose**: `--job-name=test-<what>` for a test or a debug, `diag-<what>` for a
+  diagnostic (in dawgz, the name of the job). Anyone reading `squeue` then sees that it is not a training.
 
 ---
 
@@ -262,7 +263,8 @@ Ours on 2026-10-28 (`mmlsquota`, soft quota / hard limit):
 Before a job:
 
 - [ ] `--account=bsmfc` (or `sail` after my yes) and the right `--partition` (§ 3, § 4)?
-- [ ] On `debug-gpu`: is it a test, a debug or a diagnostic under about 30 min, never a training (§ 4)?
+- [ ] On `debug-gpu`: is it a test, a debug or a diagnostic under about 30 min, never a training, and is it named
+      `test-<what>` or `diag-<what>` (§ 4)?
 - [ ] `get_slurm_quota`: enough credits left (§ 5)?
 - [ ] At most 8 CPUs and 60 GB per GPU on `gpu` (§ 4)?
 - [ ] Can it run longer than 48 h: does it checkpoint and restart?
