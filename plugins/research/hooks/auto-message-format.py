@@ -24,7 +24,8 @@ FORMAT = (
     "<the message in 1 to 3 lines>', then '**État :** <✅ | ⏳ | ⛔ | 💬>' on its own line, then ---. Long adds "
     "numbered points (bold keyword, blank line between them), then ---, lettered 'Pas vérifié' / 'Note' items if "
     "any, then ---, one question per line as '❓ **(n)** ... ? (a / b)'. Not for progress lines while working, nor "
-    "for the questions lists of create-slides and create-message."
+    "for the questions lists of create-slides and create-message. While the jobs of a plan run on a cluster, add "
+    "'**Ressources :** <partition>, <n> nœuds max' under the État line."
 )
 
 RECAP = (

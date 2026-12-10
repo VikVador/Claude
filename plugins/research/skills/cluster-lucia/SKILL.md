@@ -59,16 +59,21 @@ Related: the `cluster-torch` skill (same section numbers), the `cluster-remote` 
 
 1. **`--account=bsmfc` and `--partition=<name>`** in every job (unlike Torch, the partition is given). If `bsmfc`
    runs out of GPU credits, ask me before switching to `sail` (§ 3).
-2. **GPU partition**: 4 A100 40 GB per node, at most 8 CPUs and 60 GB per GPU, 48 GPUs per user, **48 h** max (§ 4).
-3. **No wall-time extension**: checkpoint and restart (§ 4).
-4. **Every job costs credits** (BUh): a GPU node costs 512 BUh/h; a project out of credits cannot submit (§ 5).
-5. **Scratch is wiped at the May and November maintenances**, without backup; next **2026-11-30**. If the next
+2. **GPU partition**: 4 A100 40 GB per node, at most 8 CPUs and 60 GB per GPU, 48 GPUs per user, **48 h** max, no
+   extension: checkpoint and restart (§ 4).
+3. **A partition per purpose** (§ 4): the projects on `gpu` and `ia`; **`debug-gpu` for tests only** (debugging,
+   diagnostics under 30 min), never a training unless I ask, jobs named `test-<what>` or `diag-<what>`; **`visu`**
+   (1 T4 per job, 4 h) free of use: think of it for small experiments and longer sequential diagnostics.
+4. **A plan with jobs and no resources set**: before launching it, ask me the partition and the most nodes it may
+   take (e.g. 8 of my 12 nodes on `gpu`), then show them in the `Ressources` line of every update (§ 4).
+5. **Every job costs credits** (BUh): a GPU node costs 512 BUh/h; a project out of credits cannot submit (§ 5).
+6. **Scratch is wiped at the May and November maintenances**, without backup; next **2026-11-30**. If the next
    maintenance is less than 15 days away, warn me before writing to scratch (§ 6).
-6. **Files in projects and scratch must belong to the project group**, otherwise "Disk quota exceeded" (§ 6).
-7. **No computation on login nodes**; login through an SSH gateway (`gwceci.uliege.be`, ULiège VPN off campus).
-8. **Installs**: updating `albus` and `shaggy` as the `auto-update` skill says is pre-approved; any other install,
+7. **Files in projects and scratch must belong to the project group**, otherwise "Disk quota exceeded" (§ 6).
+8. **No computation on login nodes**; login through an SSH gateway (`gwceci.uliege.be`, ULiège VPN off campus).
+9. **Installs**: updating `albus` and `shaggy` as the `auto-update` skill says is pre-approved; any other install,
    ask me first. Containers: Apptainer only (`--nv` for GPUs); software through Lmod / EasyBuild modules (§ 8).
-9. **Neptune jobs go through dawgz**; go through the checklist of § 9 before submitting.
+10. **Neptune jobs go through dawgz**; go through the checklist of § 9 before submitting.
 
 ---
 
@@ -114,7 +119,7 @@ From the Neptune repository, from me (2026-10-27) and from the cluster (2026-10-
 | What            | Value                                                                                            |
 | --------------- | ------------------------------------------------------------------------------------------------ |
 | Slurm accounts  | `bsmfc` (MAST group, Marilaure Grégoire): use it first; `sail` (SAIL lab, Gilles Louppe): backup |
-| Partitions used | `gpu` (trainings), `ia` (fine-tuning), `debug-gpu`, `visu`, `large` (statistics)                 |
+| Partitions used | `gpu` (trainings), `ia` (fine-tuning), `debug-gpu` (tests), `visu`, `large` (statistics)         |
 | Project space   | `/gpfs/projects/acad/bsmfc/` (NEMO simulation in `nemo4.2.0/`, datasets)                         |
 | Scratch         | `/gpfs/scratch/acad/bsmfc/vmangele/` (group `bsmfc`)                                             |
 | `sail` spaces   | `/gpfs/projects/acad/sail`, `/gpfs/scratch/acad/sail`                                            |
@@ -144,17 +149,50 @@ GPU and big-memory partitions; the CPU ones are in `references/cpu-partitions.md
 | ----------------- | ------------------- | ----------- | ------------------------------------------ | -------------- |
 | `gpu`             | 48 × 4 A100 40 GB   | **48 h**    | **48 GPUs**, 12 nodes per user             | trainings      |
 | `ia`              | 2 × 8 A100 80 GB    | **48 h**    | –                                          | big models     |
-| `debug-gpu`       | 2 × 4 A100 40 GB    | **2 h**     | 2 nodes/job, 1 running, 10 queued per user | tests          |
-| `visu`            | 4 × 4 T4            | 4 h         | exactly 1 GPU, ≤ 8 CPUs, ≤ 123 GB, 1 job   | light GPU work |
+| `debug-gpu`       | 2 × 4 A100 40 GB    | **2 h**     | 2 nodes/job, 1 running, 10 queued per user | tests only     |
+| `visu`            | 4 × 4 T4 16 GB      | 4 h         | exactly 1 GPU, ≤ 8 CPUs, ≤ 123 GB, 1 job   | small work     |
 | `large`, `xlarge` | 7 × 2 TB / 1 × 4 TB | 168 / 336 h | ≥ 490 / 1000 GB per job, 4 / 1 nodes/user  | big memory     |
 
-- **No preemption**: `PreemptMode=OFF` on `gpu`, `ia`, `debug-gpu` and `batch` (2026-10-28). Cancellation of
+- **No preemption**: `PreemptMode=OFF` on `gpu`, `ia`, `debug-gpu`, `visu`, `batch` (2026-12-10). Cancellation of
   underused GPUs and requeue: not documented, nothing seen in the configuration [verify]. Partitions do not overlap.
 - GPU nodes are shared between jobs (`ExclusiveUser=NO`, `OverSubscribe=NO`): a 1-GPU job gets 8 CPUs of a node
   (`--test-only`). Default memory: 7.5 GB per CPU on `gpu` / `debug-gpu` (= 60 GB per GPU), 31 GB on `ia`.
 - `xlarge`: the partition says 7 days, but its QoS overrides it with 14 days (`PartitionTimeLimit`).
 - Interactive: `srun -p debug-gpu -A bsmfc --gpus=1 -t 60 --pty bash`.
 - Arrays: `#SBATCH --array=0-19`, output `%A-%a_%x.out`, `$SLURM_ARRAY_TASK_ID`.
+
+### `debug-gpu`: tests only
+
+Its 8 GPUs serve every user of Lucia to check code: others watch what runs there, and a long job blocks their tests.
+
+| Use                                                         | On `debug-gpu`                 |
+| ----------------------------------------------------------- | ------------------------------ |
+| Debugging, checking that a script, a job or a pipeline runs | yes, your call, no need to ask |
+| A short test: a few steps of a training, a batch size       | yes, your call                 |
+| Diagnostics or figures finished in under about **30 min**   | yes, preferred: results fast   |
+| A training, even one cut to 2 h, or a longer run            | **no**: `gpu`, `ia` or `visu`  |
+| A training because the queue of `debug-gpu` is empty        | **no**, unless I ask for it    |
+
+- **Arrays are allowed** for tests and short diagnostics; each task counts as a job: at most 10 queued, run one at a
+  time (`sacctmgr`, 2026-12-10).
+- **Always name the job by its purpose**: `--job-name=test-<what>` for a test or a debug, `diag-<what>` for a
+  diagnostic (in dawgz, the name of the job). Anyone reading `squeue` then sees that it is not a training.
+
+### `visu`: small GPUs, free of use
+
+16 T4 of 16 GB, often free, **4 times cheaper** than an A100 (32 BUh/h, § 5); anything may run there.
+
+- **One job per user, one GPU**: jobs and array tasks run one after the other.
+- **Think of it, and decide yourself**, for small experiments, small side projects and diagnostics too long for
+  `debug-gpu` that can run in sequence. The work of the projects stays on `gpu` and `ia`.
+- **It fits** ≤ 16 GB of GPU memory, ≤ 8 CPUs, ≤ 123 GB, ≤ 4 h; no fast bfloat16 on a T4 (Turing, general knowledge).
+
+### Resources of a plan
+
+A plan I approve that launches jobs without setting its resources: before its first job, ask me the partition and
+**the most nodes it may take at once**, e.g. "au plus 8 des 12 nœuds `gpu` (32 GPU) ? (oui / autre)", so the rest
+stays free for my other projects. Never exceed it without asking. While its jobs run, every update
+carries `**Ressources :** <partition>, <n> nœuds max (<g> GPU)` under `**État :**` (`auto-message-format` skill).
 
 ---
 
@@ -167,7 +205,7 @@ from `scontrol show partition`, per CPU / GB of memory / GPU:
 | ------------- | ------------------- | ----------: | ---------------: |
 | `gpu`         | 16 / 2.13 / 128     |   128 BUh/h |    **512 BUh/h** |
 | `ia`          | 25.6 / 0.82 / 204.8 | 204.8 BUh/h | **1638.4 BUh/h** |
-| `visu`        | 4 per CPU           |    32 BUh/h |        128 BUh/h |
+| `visu`        | 4 / 0.26 / 32       |    32 BUh/h |        128 BUh/h |
 | `batch` (CPU) | 1 per CPU           |           – |        128 BUh/h |
 
 - **A project out of credits, or expired, cannot submit.** Top-up:
@@ -241,6 +279,10 @@ Ours on 2026-10-28 (`mmlsquota`, soft quota / hard limit):
 Before a job:
 
 - [ ] `--account=bsmfc` (or `sail` after my yes) and the right `--partition` (§ 3, § 4)?
+- [ ] On `debug-gpu`: is it a test, a debug or a diagnostic under about 30 min, never a training, and is it named
+      `test-<what>` or `diag-<what>` (§ 4)?
+- [ ] A small experiment or a sequential diagnostic: would `visu` do?
+- [ ] A plan: are its partition and its most nodes set, by the plan or by me (§ 4)?
 - [ ] `get_slurm_quota`: enough credits left (§ 5)?
 - [ ] At most 8 CPUs and 60 GB per GPU on `gpu` (§ 4)?
 - [ ] Can it run longer than 48 h: does it checkpoint and restart?
